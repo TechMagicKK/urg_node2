@@ -70,6 +70,11 @@ if(BUILD_TESTING)
 
   ament_add_gtest(unstable_status_recheck_test test/unstable_status_recheck_test.cpp TIMEOUT 30)
   ament_target_dependencies(unstable_status_recheck_test rclcpp rclcpp_lifecycle sensor_msgs diagnostic_updater laser_proc)
+
+  ament_add_gtest(connect_failure_close_test src/urg_node2.cpp test/connect_failure_close_test.cpp TIMEOUT 60)
+  ament_target_dependencies(connect_failure_close_test
+    rclcpp rclcpp_components rclcpp_lifecycle lifecycle_msgs sensor_msgs diagnostic_updater laser_proc)
+  target_link_libraries(connect_failure_close_test urg_c)
 endif()
 
 # disable tool tests, because a lot of errors occur in urg_library
