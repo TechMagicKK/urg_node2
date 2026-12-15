@@ -152,9 +152,8 @@ TEST_F(ConnectFailureClose, connection_refused_fails_without_fd_growth)
   }
   auto node = make_node(port);
 
-  EXPECT_EQ(node->configure().id(), State::PRIMARY_STATE_UNCONFIGURED);
   const int before = count_open_fds();
-  for (int i = 0; i < 3; ++i) {
+  for (int i = 0; i < 4; ++i) {
     EXPECT_EQ(node->configure().id(), State::PRIMARY_STATE_UNCONFIGURED);
   }
   EXPECT_EQ(count_open_fds(), before);
