@@ -347,6 +347,9 @@ bool UrgNode2::connect()
       RCLCPP_ERROR(
         get_logger(), "Could not open network Hokuyo 2D LiDAR\n%s:%d\n%s",
         ip_address_.c_str(), ip_port_, urg_error(&urg_));
+      // urg_open()は失敗時に開いた接続を閉じず、次のurg_open()でハンドルを失うため
+      // ここで閉じる（未接続・閉鎖済みのハンドルに対しては何もしない）
+      urg_close(&urg_);
       return false;
     }
   } else {
@@ -356,6 +359,9 @@ bool UrgNode2::connect()
       RCLCPP_ERROR(
         get_logger(), "Could not open serial Hokuyo 2D LiDAR\n%s:%d\n%s",
         serial_port_.c_str(), serial_baud_, urg_error(&urg_));
+      // urg_open()は失敗時に開いた接続を閉じず、次のurg_open()でハンドルを失うため
+      // ここで閉じる（未接続・閉鎖済みのハンドルに対しては何もしない）
+      urg_close(&urg_);
       return false;
     }
   }
